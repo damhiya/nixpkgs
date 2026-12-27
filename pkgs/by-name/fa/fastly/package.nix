@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
   pname = "fastly";
   version = "18.0.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "fastly";
     repo = "cli";
@@ -37,7 +39,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+    ldflags+=("-X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)")
   '';
 
   ldflags = [
